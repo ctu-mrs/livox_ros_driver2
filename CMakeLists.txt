@@ -87,8 +87,14 @@ add_library(LivoxRosDriver2_Driver SHARED
   src/call_back/livox_lidar_callback.cpp
 )
 
-ament_target_dependencies(LivoxRosDriver2_Driver
-  ${DEPENDENCIES}
+target_link_libraries(LivoxRosDriver2_Driver
+  rclcpp::rclcpp
+  rclcpp_components::component
+  ${PCL_LIBRARIES}
+  pcl_ros::pcl_ros_tf
+  ${std_msgs_TARGETS}
+  ${builtin_interfaces_TARGETS}
+  mrs_lib::mrs_lib
 )
 
 target_include_directories(LivoxRosDriver2_Driver
